@@ -142,3 +142,19 @@ inline 71007d0e4c      #   " after the scene's values
 # field of view (src/xc2_fov.h)
 inline 71001c066c
 inline 71001bf210
+
+# a wider picture (src/xc2_wide.h)
+inline 71007b8fec      # the renderer's camera
+inline 7100bbb30c      # what counts as visible
+inline 7100924cb8      # the UI's cameras, once a frame
+inline 71009212c4      # masks: the part of the screen
+inline 7100921450      #   " the way back to the mask
+inline 71009142d8      # a piece of the UI, by its kind
+inline 71009171c0
+inline 7100918cf8
+inline 71009190e0
+inline 710091927c
+inline 7100919528
+inline 7100919710
+inline 7100919878
+inline 7100919b3c
