@@ -38,6 +38,7 @@ program: no emulator. [Meridian](https://github.com/DuIslingr/Meridian) takes th
 
 Fixed on the way:
 
+- The light no longer jumps and then creeps when it changes to that of a new place (new, not yet confirmed in play).
 - Hair and cloth keep their movement above 60 fps.
 - Textures reach their full size sooner.
 

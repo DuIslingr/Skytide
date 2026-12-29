@@ -111,6 +111,7 @@ inline 71008173bc
 inline 71008193d0
 inline 710081d288
 inline 710080eed8
+inline 710080db98
 inline 7100848a94
 inline 7100845e08
 inline 7100848aa8
@@ -119,6 +120,8 @@ inline 710082eabc
 
 # above 60 fps (src/xc2_frame_rate.h)
 inline 71007ceb88      # the light follows the time of day
+inline 71007e030c      # the light changes to a new place's
+inline 71007e0338      #   "
 
 # shadow resolution (src/xc2_shadows.h)
 inline 710084fc7c
