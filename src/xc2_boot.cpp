@@ -34,6 +34,7 @@
 #include "xc2_picture.h"
 #include "nxrt/monolith/textures.h"
 #include "xc2_graphics_config.h"
+#include "xc2_contact_shadows.h"
 #include "xc2_shadows.h"
 #include "xc2_frame_rate.h"
 #include "nxrt/render_quality.h"
@@ -2519,6 +2520,7 @@ int main(int argc, char **argv) {
     // The frame limiter stays in the present call; the main loop's tick (nxrt/monolith/frame.h) only serves the low latency modes. Read when
     // the renderer is created.
     if (!nxrt::config_has("latency", "pace")) nxrt::config_set("latency", "pace", "present");
+    xc2::contact_shadows::install();
     // What the settings menu shows until the player chooses.
     if (!nxrt::config_has("upscale", "render_quality")) nxrt::config_set("upscale", "render_quality", "native");
     nxrt::play::load();

@@ -10,6 +10,11 @@ mkdir -p build/boot run/shader_cache
 [ "$C" -ef build/boot/spirv_harness ] || cp -f "$C" build/boot/spirv_harness      # the game uses it too, for shaders it makes while running
 # Again when the converter, the program or the add-ons changed.
 SIG="$("$C" --version) $(md5sum < dump/exefs/main | cut -c1-12) $({ find -L dump/dlc -type f -printf '%P %s %T@\n' 2>/dev/null || true; } | LC_ALL=C sort | md5sum | cut -c1-12)"
-[ "$(cat run/shader_cache/made_from.txt 2>/dev/null)" != "$SIG" ] || [ -z "$(ls -A run/shader_cache/spirv 2>/dev/null)" ] || { echo "up to date"; exit 0; }
-"${NX_PYTHON:-python3}" -B "$M/addons/monolith/tools/shaders_from_dump.py" --dump dump --cache run/shader_cache/spirv --converter "$C" ${JOBS:+--jobs "$JOBS"}
-echo "$SIG" > run/shader_cache/made_from.txt
+if [ "$(cat run/shader_cache/made_from.txt 2>/dev/null)" = "$SIG" ] && [ -n "$(ls -A run/shader_cache/spirv 2>/dev/null)" ]; then
+  echo "up to date"
+else
+  "${NX_PYTHON:-python3}" -B "$M/addons/monolith/tools/shaders_from_dump.py" --dump dump --cache run/shader_cache/spirv --converter "$C" ${JOBS:+--jobs "$JOBS"}
+  echo "$SIG" > run/shader_cache/made_from.txt
+fi
+# A second copy of the lighting shaders for the setting "Contact shadows"; the game runs without it too.
+"${NX_PYTHON:-python3}" -B scripts/contact_shadows.py run/shader_cache/spirv run/shader_cache/contact_shadows || echo "contact shadows: not available" >&2

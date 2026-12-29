@@ -29,6 +29,7 @@ program: no emulator. [Meridian](https://github.com/DuIslingr/Meridian) takes th
 - **[Picture](#settings)** - resolutions up to 4K, upscalers (DLSS, FSR 4, FSR 3.1), 16x anisotropic filtering, HDR, vsync and frame limits.
 - **High frame rates** - 90 and 120 fps, with the game's speed unchanged; hair and cloth move as at 60, and cutscenes stay at 60. Pick a limit above 60 to use it.
 - **Sharper shadows** - 1.5x the original size.
+- **[Contact shadows](#settings)** - small shadows of the sun where things touch: under feet, between clothes and armour, in grass. Off unless you switch it on.
 - **Longer view distance** - characters, enemies and scenery keep their detail up to several times farther away.
 - **[Field of view](#settings)** - up to 1.75x as wide while you play; cutscenes keep their own view.
 - **[Ultrawide](#settings)** - 21:9 and 32:9, or the shape of your window, with menus that keep their own shape.
@@ -53,7 +54,7 @@ Fixed on the way:
 | Playing | **Builds, but has not been played on Meridian yet.** Reports are very welcome. |
 | AMD graphics cards | Tested on a Radeon RX 7900 with Mesa's driver. |
 | NVIDIA and Intel | **Not tested with this version.** Reports are very welcome. |
-| Field of view, ultrawide, shadows, "Advanced" page, rates above 60 | New: built and checked, not yet tried in play. |
+| Field of view, ultrawide, shadows, contact shadows, "Advanced" page, rates above 60 | New: built and checked, not yet tried in play. |
 | Ready-made downloads | None, and there will be none: a finished build contains the game's program in translated form. |
 
 ## What you need
@@ -109,6 +110,7 @@ restart is needed.
 | Upscaler | DLSS, FSR 4, FSR 3.1 or off, with quality modes and sharpness. FSR 4 and DLSS need files of their makers: [Meridian's page on upscalers](https://github.com/DuIslingr/Meridian/blob/main/docs/UPSCALERS.md) |
 | Frame limit | Automatic (60 fps), or a limit of your own up to 120 |
 | Shadow resolution | the original, or 1.5x. More memory, also on the graphics card: about 0.55 GB. From the next start on |
+| Contact shadows | off or on. Small shadows of the sun where things touch, which the game's own are too coarse for. The conversion step adds them to a second copy of your own lighting shaders (`scripts/contact_shadows.py`, which also takes a strength and a length). Costs graphics card time. From the next start on |
 | View and detail distance | the original, or longer by a factor. Costs graphics card and processor time |
 | Field of view | the original, or 1.1x to 1.75x as wide. Characters get smaller, and more is drawn |
 | Picture shape | 16:9, the shape of the window, 21:9 or 32:9. Menus and the HUD stay in a 16:9 area in the middle, films stay 16:9. Full-screen artwork may be stretched to the sides. A wider picture has no more detail across than before, so raise the output resolution with it |
@@ -181,7 +183,7 @@ MangoHud is switched off for the game because its Vulkan layer crashes it. `XC2_
 | `src/` | the port's own code: start-up, fixes, settings. Each file says what it changes in the game and where |
 | `sites/` | the addresses in the game's program at which the port's code runs |
 | `lift/config.py` | facts the translator needs about this version of the game |
-| `scripts/` | the steps of `build.sh`: `lift.sh` translates, `compile.sh` compiles, `link.sh` builds, `shaders.sh` converts the shaders |
+| `scripts/` | the steps of `build.sh`: `lift.sh` translates, `compile.sh` compiles, `link.sh` builds, `shaders.sh` converts the shaders, `contact_shadows.py` adds contact shadows to a copy of some |
 | `defaults/` | the settings a new install starts with |
 | `MERIDIAN` | the commit of Meridian this version is made with |
 
