@@ -29,6 +29,7 @@
 #include "nxrt/config.h"
 #include "nxrt/diag.h"
 #include "nxrt/monolith/frame.h"
+#include "xc2_fov.h"
 #include "xc2_picture.h"
 #include "nxrt/monolith/textures.h"
 #include "xc2_graphics_config.h"
@@ -2843,6 +2844,7 @@ int main(int argc, char **argv) {
     nxrt::monolith::frame::install(main_base, {.frame_wait = 0xb8eaa0, .gpu_load = 0xb869d0, .job_wait = {0xbceff0, 0xbcf2c8}});   // low latency, dynamic resolution, waiting threads
     xc2::picture::install(main_base);   // view distance, depth of field, motion blur
     xc2::shadows::install(main_base);   // shadow resolution
+    xc2::fov::install(main_base);
     xc2::graphics_config::install(main_base);   // the settings menu's "Advanced" page
     xc2::frame_rate::install(main_base);   // above 60 fps
     nxrt::monolith::textures::install(main_base, "xc2", {.budget = 0x7da820, .room = 0x7dad70});   // full-size textures sooner
