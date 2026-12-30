@@ -60,7 +60,6 @@ namespace {
 // main thread priority 0x2C = 44 on core 0.
 void title_defaults(services::TitleProfile& p) {
     p.program_id = data_info().program_id;
-    p.program_index = 1;            // main.npdm: the Switch 2 Edition is the second program of its title
     p.name = data_info().title;
     p.display_version = data_info().version;
     p.supported_languages = data_info().languages;
